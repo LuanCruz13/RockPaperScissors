@@ -1,0 +1,46 @@
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 3px solid #333;
+    border-radius: 15px;
+    padding: 1rem 1.5rem;
+    max-width: 700px;
+    margin: 2rem auto;
+    font-family: sans-serif;
+    background-color: rgb(137, 219, 192);
+}
+
+.header-title{
+    display: flex;
+    flex-direction: column;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: #333;
+}
+
+.header-scoreboard{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #e8f5e9;
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 0.8rem 2.5rem;
+}
+
+.scoreboard-label{
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #222;
+}
+
+.scoreboard-number{
+    font-size: 3.5rem;
+    line-height: 1;
+    color: #333;
+}
