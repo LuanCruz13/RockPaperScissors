@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
+
 import './App.css'
 
 import Header from './components/Header'
@@ -7,15 +9,18 @@ import Game from './components/Game'
 
 
 function App() {
+  //global states
+  const [score, setScore] = useState(0);
+  const [userChoice, setUserChoice] = useState("")
 
   return (
-    <>
-      <div>
-        <Header score={4}/>
-        <Play />
-        <Game />
-      </div>
-    </>
+    <main>
+      <Header score={score}/>
+      <Routes>
+        <Route path='/' element={< Play setUserChoice={setUserChoice} />}/>
+        <Route path='/game' element={<Game userChoice={userChoice} />}/>
+      </Routes>
+    </main>
   )
 }
 
