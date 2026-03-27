@@ -3,6 +3,7 @@ import './App.css'
 
 import Header from './components/Header'
 import Play from './components/Play'
+import Game from './components/Game'
 
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
       <div>
         <Header score={4}/>
         <Play />
+        <Game />
       </div>
     </>
   )
