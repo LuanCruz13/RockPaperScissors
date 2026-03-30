@@ -17,8 +17,20 @@ function App() {
     <main>
       <Header score={score}/>
       <Routes>
-        <Route path='/' element={< Play setUserChoice={setUserChoice} />}/>
-        <Route path='/game' element={<Game userChoice={userChoice} />}/>
+        <Route 
+          path='/' 
+          element={<Play setUserChoice={setUserChoice} />}
+        />
+        <Route 
+          path='/game' 
+          element={
+            <Game 
+              userChoice={userChoice}
+              score={score}
+              setScore={setScore}
+            />
+          }
+          />
       </Routes>
     </main>
   )

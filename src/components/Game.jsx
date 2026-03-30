@@ -1,8 +1,12 @@
+import { useState, useEffect} from 'react';
 import { Link } from "react-router-dom";
 import './Game.css'
 
 
-export default function Game({ userChoice }){
+export default function Game({ userChoice, score, setScore }){
+
+    const [machineChoice, setMachineChoice] = useState('');
+    const [resultText, setResultText] = useState('');
 
     const icons = {
         paper: '✋',
@@ -10,16 +14,35 @@ export default function Game({ userChoice }){
         scissors: '✌️'
     }
 
-    //mock de dados para montar a tela (temporariamente)
-    const machineChoice = 'scissors';
-    const resultText = 'Você perdeu';
+    //useEffect que roda quando a tela abre
+    useEffect(() => {
+        const choices = ['rock', 'paper', 'scissors']
+        const randomChoice = choices[Math.floor(Math.random() * choices.length)];
+        setMachineChoice(randomChoice);
 
+        // Verificando e definindo o vencedor da batalha
+        if (userChoice === randomChoice){
+            setResultText('Empate');
+        } else if (
+            (userChoice === 'rock' && randomChoice === 'scissors') ||
+            (userChoice === 'paper' && randomChoice === 'rock') ||
+            (userChoice === 'scissors' && randomChoice === 'paper')
+        ) {
+            setResultText('Você ganhou')
+            setScore(prevScore => prevScore + 1);
+        } else {
+            setResultText('Você perdeu!')
+        }
+
+    }, []);
+
+    if (!machineChoice) return null;
 
 
     return(
         <section className="game-section">
             <div className="battlefield">
-                
+
                 {/* Coluna do player- visitante*/}
                 <div className="player-column">
                     <p>Player 1</p>
