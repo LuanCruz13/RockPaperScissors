@@ -1,4 +1,4 @@
-import { useState, useEffect} from 'react';
+import { useState, useEffect, useRef} from 'react';
 import { Link } from "react-router-dom";
 
 
@@ -6,6 +6,9 @@ export default function Game({ userChoice, score, setScore }){
 
     const [machineChoice, setMachineChoice] = useState('');
     const [resultText, setResultText] = useState('');
+
+    //trava para o StrictMode
+    const gamePlayed = useRef(false);
 
     const icons = {
         paper: '✋',
@@ -21,6 +24,12 @@ export default function Game({ userChoice, score, setScore }){
 
     //useEffect que roda quando a tela abre
     useEffect(() => {
+
+        //verificando se o jogo já rodou, então a função para aqui
+        if (gamePlayed.current) return;
+        //Travando a porta para não rodar uma segunda vez
+        gamePlayed.current = true;
+
         const choices = ['rock', 'paper', 'scissors']
         const randomChoice = choices[Math.floor(Math.random() * choices.length)];
         setMachineChoice(randomChoice);
