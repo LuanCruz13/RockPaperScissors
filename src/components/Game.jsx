@@ -1,6 +1,5 @@
 import { useState, useEffect} from 'react';
 import { Link } from "react-router-dom";
-import './Game.css'
 
 
 export default function Game({ userChoice, score, setScore }){
@@ -13,6 +12,12 @@ export default function Game({ userChoice, score, setScore }){
         rock: '✊',
         scissors: '✌️'
     }
+
+    const bgColors = {
+        paper: 'bg-[#60d394]',
+        rock: 'bg-[#ffaa5e]',
+        scissors: 'bg-[#5ea8ff]'
+    };
 
     //useEffect que roda quando a tela abre
     useEffect(() => {
@@ -33,34 +38,35 @@ export default function Game({ userChoice, score, setScore }){
         } else {
             setResultText('Você perdeu!')
         }
-
     }, []);
 
     if (!machineChoice) return null;
 
+    //Classe padrão para o círculo da jogada
+    const tokenBaseClass = "w-[140px] h-[140px] rounded-full flex justify-center items-center text-[4rem] shadow-[0_4px_10px_rgba(0,0,0,0.15)]";
 
     return(
-        <section className="game-section">
-            <div className="battlefield">
+        <section className="flex justify-center mt-20 font-sans">
+            <div className="flex items-center gap-12" >
 
                 {/* Coluna do player- visitante*/}
-                <div className="player-column">
+                <div className=" flex flex-col items-center gap-6 font-bold text-xl  text-[#333]">
                     <p>Player 1</p>
-                    <div className={`game-token ${userChoice}`}>
+                    <div className={`${tokenBaseClass} ${bgColors[userChoice]}`}>
                         {icons[userChoice]}
                     </div>
                 </div>
 
                 {/* Coluna do centro: Resultado e botão*/}
-                <div className="result-column">
-                    <h2>{resultText}</h2>
-                    <Link to="/" className="play-again-btn">Jogar denovo</Link>
+                <div className="flex flex-col items-center gap-4">
+                    <h2 className="text-[2.5rem] m-0 uppercase text-[#333]">{resultText}</h2>
+                    <Link to="/" className="bg-[#90caf9] text-[#333] px-8 py-3 rounded-md font-bold uppercase tracking-[1px] transition-transform duration-100 ease-in-out active:scale-95">Jogar denovo</Link>
                 </div>
 
                 {/* Coluna da Direita: máquina*/}
-                <div className="player-column">
+                <div className="flex flex-col items-center gap-6 font-bold text-xl text-[#333]">
                     <p>Player 2(máquina)</p>
-                    <div className={`game-token ${machineChoice}`}>
+                    <div className={`${tokenBaseClass} ${bgColors[machineChoice]}`}>
                         {icons[machineChoice]}
                     </div>
                 </div>
