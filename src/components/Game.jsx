@@ -59,7 +59,7 @@ export default function Game({ userChoice, score, setScore }){
             <div className="flex items-center gap-12" >
 
                 {/* Coluna do player- visitante*/}
-                <div className=" flex flex-col items-center gap-6 font-bold text-xl  text-[#333]">
+                <div className=" flex flex-col items-center gap-6 font-bold text-xl  text-[#333] w-[220px] text-center">
                     <p>Player 1</p>
                     <div className={`${tokenBaseClass} ${bgColors[userChoice]}`}>
                         {icons[userChoice]}
@@ -68,12 +68,12 @@ export default function Game({ userChoice, score, setScore }){
 
                 {/* Coluna do centro: Resultado e botão*/}
                 <div className="flex flex-col items-center gap-4">
-                    <h2 className="text-[2.5rem] m-0 uppercase text-[#333]">{resultText}</h2>
+                    <h2 className="text-[2.5rem] m-0 uppercase whitespace-nowrap text-[#333]">{resultText}</h2>
                     <Link to="/" className="bg-[#90caf9] text-[#333] px-8 py-3 rounded-md font-bold uppercase tracking-[1px] transition-transform duration-100 ease-in-out active:scale-95">Jogar denovo</Link>
                 </div>
 
                 {/* Coluna da Direita: máquina*/}
-                <div className="flex flex-col items-center gap-6 font-bold text-xl text-[#333]">
+                <div className="flex flex-col items-center gap-6 font-bold text-xl w-[220px] text-[#333]">
                     <p>Player 2(máquina)</p>
                     <div className={`${tokenBaseClass} ${bgColors[machineChoice]}`}>
                         {icons[machineChoice]}
